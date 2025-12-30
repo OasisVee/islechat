@@ -259,7 +259,7 @@ func newApp(db *gorm.DB, config serverConfig) *app {
 				ROW_NUMBER() OVER (PARTITION BY channel_id ORDER BY time DESC) as rn
 			FROM messages
 		) sub
-		WHERE rn <= 50
+		WHERE rn <= 200
 		ORDER BY channel_id, time DESC
 	`).Scan(&msgs)
 
