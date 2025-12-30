@@ -760,7 +760,7 @@ func initialModel(a *app, width int, height int, sess ssh.Session) model {
 
 	passwordInput := textinput.New()
 	passwordInput.Placeholder = "Enter a password"
-	passwordInput.CharLimit = 25
+	passwordInput.CharLimit = 50
 	passwordInput.Width = 25
 	passwordInput.EchoMode=textinput.EchoPassword
 	passwordInput.Prompt=""
@@ -768,7 +768,7 @@ func initialModel(a *app, width int, height int, sess ssh.Session) model {
 	
 	passwordConfirmInput := textinput.New()
 	passwordConfirmInput.Placeholder = ""
-	passwordConfirmInput.CharLimit = 25
+	passwordConfirmInput.CharLimit = 50
 	passwordConfirmInput.Width = 25
 	passwordConfirmInput.EchoMode=textinput.EchoPassword
 	passwordConfirmInput.Prompt=""
