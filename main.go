@@ -1855,8 +1855,9 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 						updatedChatFocus(&m)
 					}else if(msg.Type == tea.KeyRight && m.viewChatModel.focus == FocusedBoxChatInput){
 						info := m.viewChatModel.textarea.LineInfo()
-						// Only change focus if the cursor is at the end of the line
-						if(info.CharOffset>=info.CharWidth-1){
+						// Only change focus if the cursor is at the end of the line 
+						// And at the last line
+						if(info.CharOffset>=info.CharWidth-1 && info.RowOffset==info.Height-1){
 							m.viewChatModel.focus = FocusedBoxUserList
 							updatedChatFocus(&m)
 						}
