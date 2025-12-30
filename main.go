@@ -13,6 +13,7 @@ import (
 	"unicode"
 	"sync"
 	"syscall"
+	"maps"
 	"time"
 	"github.com/charmbracelet/bubbles/cursor"
 	"github.com/charmbracelet/bubbles/textarea"
@@ -897,13 +898,15 @@ func updateUserList(m *model){
     onlineStyle := lipgloss.NewStyle().Foreground(lipgloss.Color("10"))
 	offlineStyle := lipgloss.NewStyle().Foreground(lipgloss.Color("240"))
 
+	sortedOnline := slices.Sorted(maps.Keys(m.viewChatModel.memberList.onlineMembers))
+	sortedOffline := slices.Sorted(maps.Keys(m.viewChatModel.memberList.offlineMembers))
 
-    for _, v := range m.viewChatModel.memberList.onlineMembers {
-        line := fmt.Sprintf("@%s", v.username)
+    for _, v := range sortedOnline {
+        line := fmt.Sprintf("@%s", m.viewChatModel.memberList.onlineMembers[v].username)
         content.WriteString(onlineStyle.Render(line) + "\n")
     }
 
-    for _, v := range m.viewChatModel.memberList.offlineMembers {
+    for _, v := range sortedOffline {
         line := fmt.Sprintf("@%s", v)
         content.WriteString(offlineStyle.Render(line) + "\n")
     }
