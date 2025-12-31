@@ -1799,6 +1799,12 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 					m.viewChatModel.focus++
 					m.viewChatModel.focus %= FocusedTypesLength
 					updatedChatFocus(&m)
+				case tea.KeyShiftTab:
+					m.viewChatModel.focus--
+					if m.viewChatModel.focus < 0 {
+						m.viewChatModel.focus = FocusedTypesLength - 1
+					}
+					updatedChatFocus(&m)
 
 				}
 
